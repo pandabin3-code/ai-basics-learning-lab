@@ -19,8 +19,9 @@ export interface QuizSubmission {
 const SUBMISSIONS_KEY = 'ai-lab-submissions-v1';
 const SHEET_URL_KEY = 'ai-lab-sheet-webhook-v1';
 
-// Built-in default Google Sheet & Apps Script Web App URLs (configured after sheet creation)
-export const DEFAULT_SPREADSHEET_URL = '';
+// Built-in default Google Sheet & Apps Script Web App URLs
+export const DEFAULT_SPREADSHEET_URL =
+  'https://docs.google.com/spreadsheets/d/1HSqg5lJq6CUy_fdOpAxVN9ee4IJ4QyUNKkdy4j3u2kM/edit';
 export const DEFAULT_SHEET_WEBHOOK_URL = '';
 
 export function loadSubmissions(): QuizSubmission[] {
@@ -199,8 +200,13 @@ export const GOOGLE_APPS_SCRIPT_TEMPLATE = `var HEADERS = [
 ];
 var Q_IDS = ['Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8','Q9','Q10','Q11','Q12'];
 
+function getResultSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName('제출결과') || ss.getActiveSheet();
+}
+
 function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var sheet = getResultSheet();
   var data = JSON.parse(e.postData.contents);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
@@ -222,7 +228,7 @@ function doPost(e) {
 }
 
 function doGet() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var sheet = getResultSheet();
   var values = sheet.getDataRange().getValues();
   if (values.length <= 1) {
     return ContentService.createTextOutput('[]').setMimeType(ContentService.MimeType.JSON);
