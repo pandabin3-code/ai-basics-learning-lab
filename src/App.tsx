@@ -206,9 +206,9 @@ export function App() {
             onOpenQuiz={() => handleNavigate('quiz')}
             onOpenGlossary={() => setGlossaryOpen(true)}
             iv2CompletedCount={iv2Progress.progress.completedSteps.length}
-            iv2TotalSteps={6}
+            iv2TotalSteps={7}
             iv3CompletedCount={iv3Progress.progress.completedSteps.length}
-            iv3TotalSteps={6}
+            iv3TotalSteps={7}
             teacherMode={teacherMode}
           />
         )}

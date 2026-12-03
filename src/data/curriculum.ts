@@ -146,7 +146,7 @@ export const CURRICULUM: MajorUnit[] = [
         tools: ['Google Colab', 'Pandas', 'Seaborn', 'Scikit-learn'],
         keywords: ['결측치 제거(dropna)', '범주형 인코딩', '상관관계 히트맵', '선형 회귀', '결정 계수(R²)'],
         summary:
-          'WHO 세계 기대 수명 정형 데이터를 전처리·시각화하고, 선형 회귀 모델로 기대 수명을 예측·개선하는 6단계 핵심 인터랙티브 실습입니다.',
+          'WHO 세계 기대 수명 정형 데이터를 전처리·시각화하고, 선형 회귀 모델 예측과 HD 모션그래픽 핵심 정리까지 포함된 7단계 인터랙티브 실습입니다.',
         estimatedHours: '3~4차시',
         accent: 'indigo',
       },
@@ -164,7 +164,7 @@ export const CURRICULUM: MajorUnit[] = [
         tools: ['Google Drive/Colab', 'OpenCV', 'TensorFlow Keras', 'CNN'],
         keywords: ['BGR→RGB 변환', '합성곱·풀링(CNN)', '이진 분류', '학습 곡선', '데이터 편향성 해결(BGR2GRAY)'],
         summary:
-          '산불/비산불 이미지 데이터를 CNN으로 학습하여 화재를 판별하고, 빨간 건물 오분류(데이터 편향성)를 회색조 변환으로 해결하는 실습입니다.',
+          '산불/비산불 이미지 CNN 분류와 데이터 편향성(BGR2GRAY) 해결, HD 모션그래픽 핵심 정리까지 포함된 7단계 인터랙티브 실습입니다.',
         estimatedHours: '4~5차시',
         accent: 'emerald',
       },

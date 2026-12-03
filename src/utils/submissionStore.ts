@@ -22,7 +22,8 @@ const SHEET_URL_KEY = 'ai-lab-sheet-webhook-v1';
 // Built-in default Google Sheet & Apps Script Web App URLs
 export const DEFAULT_SPREADSHEET_URL =
   'https://docs.google.com/spreadsheets/d/1HSqg5lJq6CUy_fdOpAxVN9ee4IJ4QyUNKkdy4j3u2kM/edit';
-export const DEFAULT_SHEET_WEBHOOK_URL = '';
+export const DEFAULT_SHEET_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbzKByB0MwYWiW7tS-0yHITlLphpZdF6lmpXEt9q9GC7JdVGysDThcKQDC9B0QCuaGQM5Q/exec';
 
 export function loadSubmissions(): QuizSubmission[] {
   try {

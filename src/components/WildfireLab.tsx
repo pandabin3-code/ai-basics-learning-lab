@@ -19,6 +19,8 @@ import { CodePanel } from './common/CodePanel';
 import { QuickCheck } from './common/QuickCheck';
 import { TeacherTip } from './common/TeacherTip';
 import { ProjectRubricReport, RubricStageItem } from './common/ProjectRubricReport';
+import { UnitMotionSummary } from './common/UnitMotionSummary';
+import { IV3_SUMMARY_CONFIG } from '../data/unitSummaryData';
 import { useProjectProgress } from '../hooks/useLabState';
 import {
   WILDFIRE_SAMPLES,
@@ -75,10 +77,19 @@ const IV3_STEPS: LabStepMeta[] = [
     coreQuestion: '빨간색 건물을 산불로 오분류하는 이유와 BGR2GRAY 회색조 변환이 이를 해결하는 원리는?',
   },
   {
-    id: 'rubric',
+    id: 'summary-video',
     number: '06',
+    title: '단원 핵심 정리 & 모션그래픽 요약 영상',
+    shortTitle: '핵심 정리·영상',
+    pages: 'p.202–217 종합',
+    ebookPrintPage: 217,
+    coreQuestion: '모션그래픽 영상, 핵심 흐름 맵, 플립카드, 빈칸 채우기로 IV-3 핵심을 완벽 정리하자.',
+  },
+  {
+    id: 'rubric',
+    number: '07',
     title: '프로젝트 정리 & 수행평가 리포트',
-    shortTitle: '정리·평가 리포트',
+    shortTitle: '평가 리포트',
     pages: 'p.217',
     ebookPrintPage: 217,
     coreQuestion: '비정형 이미지 분류 프로젝트의 전 과정을 점검하고 수행평가 리포트를 출력하자.',
@@ -1579,8 +1590,11 @@ export const WildfireLab: React.FC<WildfireLabProps> = ({
         </>
       )}
 
-      {/* STEP 6: Project Summary & Rubric Report (p.217) */}
-      {activeStepIdx === 5 && (
+      {/* STEP 6: Interactive Unit Core Summary & Motion-Graphics Video */}
+      {activeStepIdx === 5 && <UnitMotionSummary config={IV3_SUMMARY_CONFIG} />}
+
+      {/* STEP 7: Project Summary & Rubric Report (p.217) */}
+      {activeStepIdx === 6 && (
         <ProjectRubricReport
           projectTitle="IV-3. 비정형 데이터 인공지능 프로젝트 실제 2 ([분류] 산불 이미지 분류하기)"
           textbookPage="p.202–217"
